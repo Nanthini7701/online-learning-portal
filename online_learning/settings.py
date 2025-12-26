@@ -19,7 +19,7 @@ DEBUG = os.environ.get("DEBUG", "False") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    ".onrender.com",   # ✅ REQUIRED FOR RENDER
+    "online-learning-pro1.onrender.com",   # ✅ REQUIRED FOR RENDER
 ]
 
 
