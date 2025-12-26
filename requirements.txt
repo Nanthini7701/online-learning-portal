@@ -1,0 +1,7 @@
+Django==5.0.4
+razorpay==1.4.1
+Pillow==10.4.0
+whitenoise
+gunicorn 
+PyMySQL==1.1.1
+setuptools

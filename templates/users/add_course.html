@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">➕ Add New Course</h2>
+
+    <form method="post" enctype="multipart/form-data" class="card p-4 shadow">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Course Title</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Short Description</label>
+            <textarea name="short_description" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Full Description</label>
+            <textarea name="description" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Thumbnail</label>
+            <input type="file" name="thumbnail" class="form-control">
+        </div>
+
+        <button class="btn btn-success rounded-pill">
+            ✅ Create Course
+        </button>
+    </form>
+</div>
+
+{% endblock %}

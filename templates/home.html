@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ================= COURSE CARDS ================= */
+    .course-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .course-img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .price-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(45deg, #ff9800, #ff5722);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .course-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .course-desc {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .view-btn {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: #fff;
+        border-radius: 30px;
+        padding: 8px 20px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .view-btn:hover {
+        background: linear-gradient(45deg, #6610f2, #0d6efd);
+        color: #fff;
+    }
+
+    /* ================= ABOUT SECTION ================= */
+    .about-box {
+        border-radius: 20px;
+        background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    /* ================= FEEDBACK ================= */
+    .feedback-card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: #0d6efd;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+
+<!-- ================= HERO / COURSES ================= -->
+<div class="container mt-5">
+    <h1 class="text-center mb-2 fw-bold">📚 Available Courses</h1>
+    <p class="text-center text-muted mb-5">
+        Learn new skills and upgrade your career
+    </p>
+
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card course-card shadow-sm position-relative">
+                
+                <span class="price-badge">₹{{ course.price }}</span>
+
+                <img src="{{ course.thumbnail_image.url }}" 
+                     class="card-img-top course-img" 
+                     alt="{{ course.title }}">
+
+                <div class="card-body">
+                    <h5 class="course-title">{{ course.title }}</h5>
+                    <p class="course-desc">
+                        {{ course.short_description|truncatewords:18 }}
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="text-success fw-semibold">Best Seller</span>
+                        <a href="{% url 'courses:course_detail' course.slug %}" 
+                           class="btn view-btn btn-sm">
+                            View Course →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-warning">
+                No courses available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================= ABOUT SECTION ================= -->
+<div class="container my-5">
+    <div class="about-box p-5 text-center">
+        <h2 class="fw-bold mb-3">🎓 About LearnHub</h2>
+        <p class="text-muted mb-4">
+            LearnHub is an online learning platform designed to help students
+            and professionals gain real-world skills through expert-led courses.
+            We focus on practical learning, career growth, and hands-on projects.
+        </p>
+
+        <div class="row text-center">
+            <div class="col-md-4">
+                <h3 class="fw-bold text-primary">50+</h3>
+                <p class="text-muted">Expert Courses</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="fw-bold text-success">10,000+</h3>
+                <p class="text-muted">Happy Students</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="fw-bold text-warning">100%</h3>
+                <p class="text-muted">Career Focused</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FEEDBACK SECTION ================= -->
+<div class="container mb-5">
+    <h2 class="text-center fw-bold mb-4">💬 Student Feedback</h2>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card feedback-card p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="avatar me-3">A</div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Arun Kumar</h6>
+                        <small class="text-muted">Python Developer</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    “The courses are well-structured and very practical.
+                    I got a job within 3 months after learning here.”
+                </p>
+                ⭐⭐⭐⭐⭐
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card feedback-card p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="avatar me-3 bg-success">S</div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Siva</h6>
+                        <small class="text-muted">Frontend Developer</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    “Amazing instructors and clear explanations.
+                    The projects helped me build confidence.”
+                </p>
+                ⭐⭐⭐⭐⭐
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card feedback-card p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="avatar me-3 bg-warning">P</div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Priya</h6>
+                        <small class="text-muted">Data Analyst</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    “Best platform for beginners.
+                    Lifetime access and real-world examples are great!”
+                </p>
+                ⭐⭐⭐⭐⭐
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .checkout-card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .order-summary {
+        background: #f8f9fa;
+        border-radius: 14px;
+        padding: 20px;
+    }
+    .pay-btn {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: #fff;
+        border-radius: 30px;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        width: 100%;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center fw-bold mb-4">🧾 Checkout</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card checkout-card p-4">
+                <div class="row">
+
+                    <!-- Billing -->
+                    <div class="col-md-7">
+                        <h5 class="fw-bold mb-3">Billing Details</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input id="name" type="text" class="form-control" placeholder="Enter your name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input id="email" type="email" class="form-control" placeholder="Enter your email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Number</label>
+                            <input id="phone" type="tel" class="form-control" placeholder="Enter mobile number">
+                        </div>
+
+                        <!-- Razorpay Button -->
+                        <button id="rzp-button" class="pay-btn mt-3">
+                            💳 Proceed to Pay
+                        </button>
+
+                        <p class="text-center text-muted mt-3">
+                            🔒 100% Secure Payments via Razorpay
+                        </p>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="col-md-5 mt-4 mt-md-0">
+                        <div class="order-summary">
+                            <h6 class="fw-bold mb-3">Order Summary</h6>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>{{ course.title }}</span>
+                                <span>₹{{ course.price }}</span>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total</span>
+                                <span>₹{{ course.price }}</span>
+                            </div>
+
+                            <div class="mt-3 text-success">
+                                ✔ Lifetime Access<br>
+                                ✔ Certificate Included<br>
+                                ✔ Expert Instructor
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay JS -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ amount }}",
+        "currency": "INR",
+        "name": "Online Learning",
+        "description": "{{ course.title }}",
+        "order_id": "{{ order_id }}",
+        "handler": function (response) {
+            window.location.href = "{% url 'courses:payment_success' %}";
+        },
+        "prefill": {
+            "name": document.getElementById("name").value,
+            "email": document.getElementById("email").value,
+            "contact": document.getElementById("phone").value
+        },
+        "theme": {
+            "color": "#0d6efd"
+        }
+    };
+
+    document.getElementById('rzp-button').onclick = function (e) {
+        var rzp1 = new Razorpay(options);
+        rzp1.open();
+        e.preventDefault();
+    }
+</script>
+
+{% endblock %}
